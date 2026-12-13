@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Add Expense - Expense Tracker{% endblock %}
+
+{% block content %}
+
+<h1>Add New Expense</h1>
+
+<p>Enter your expense details below.</p>
+
+<form action="/add" method="POST">
+
+    <label>Expense Name</label>
+    <input
+        type="text"
+        name="title"
+        placeholder="Example: Food, Travel, Shopping"
+        required
+    >
+
+    <label>Amount (₹)</label>
+    <input
+        type="number"
+        name="amount"
+        placeholder="Enter amount"
+        step="0.01"
+        min="0.01"
+        required
+    >
+
+    <label>Category</label>
+    <input
+        type="text"
+        name="category"
+        placeholder="Example: Food, Personal, Travel"
+        required
+    >
+
+    <button type="submit">Save Expense</button>
+
+</form>
+
+{% endblock %}
