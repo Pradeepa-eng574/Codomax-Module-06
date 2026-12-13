@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Expense History - Expense Tracker{% endblock %}
+
+{% block content %}
+
+<h1>Expense History</h1>
+
+<p>View and manage all your recorded expenses.</p>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Action</th>
+    </tr>
+
+    {% for expense in expenses %}
+    <tr>
+        <td>{{ expense.title }}</td>
+        <td>₹{{ "%.2f"|format(expense.amount) }}</td>
+        <td>{{ expense.category }}</td>
+        <td>
+            <form action="/delete/{{ expense.id }}" method="POST">
+                <button type="submit"
+                        style="background:#dc2626;">
+                    Delete
+                </button>
+            </form>
+        </td>
+    </tr>
+
+    {% else %}
+    <tr>
+        <td colspan="4">No expenses added yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
