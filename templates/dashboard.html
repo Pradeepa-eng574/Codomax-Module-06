@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Expense Tracker{% endblock %}
+
+{% block content %}
+
+<h1>Expense Dashboard</h1>
+
+<div class="card">
+    <h2>Total Expenses</h2>
+    <h1>₹{{ "%.2f"|format(total) }}</h1>
+</div>
+
+<h2>Category-wise Summary</h2>
+
+<table>
+    <tr>
+        <th>Category</th>
+        <th>Total Amount</th>
+    </tr>
+
+    {% for item in categories %}
+    <tr>
+        <td>{{ item.category }}</td>
+        <td>₹{{ "%.2f"|format(item.total) }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="2">No expense data available.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
