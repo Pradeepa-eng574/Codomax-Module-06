@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Expense Tracker{% endblock %}
+
+{% block content %}
+
+<div style="text-align:center; padding:35px 10px;">
+
+    <h1 style="font-size:36px;">Welcome to Expense Tracker</h1>
+
+    <p style="font-size:18px; color:#64748b;">
+        Manage your daily expenses easily and track your spending.
+    </p>
+
+    <div class="card">
+        <h2>Total Expenses</h2>
+        <h1>₹{{ "%.2f"|format(total) }}</h1>
+    </div>
+
+    <h2>Manage Your Expenses</h2>
+
+    <p>Keep track of your spending in one place.</p>
+
+    <a href="/add">
+        <button>Add New Expense</button>
+    </a>
+
+    <a href="/history">
+        <button>View Expense History</button>
+    </a>
+
+    <a href="/dashboard">
+        <button>View Dashboard</button>
+    </a>
+
+</div>
+
+{% endblock %}
